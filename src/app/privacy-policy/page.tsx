@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 
 import { PageHero } from "@/components/page-hero";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
   description: `How ${site.name} collects, uses and protects your information.`,
-};
+  path: "/privacy-policy/",
+});
 
 const sections = [
   {

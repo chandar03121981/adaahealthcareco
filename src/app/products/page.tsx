@@ -8,11 +8,13 @@ import { CtaBand } from "@/components/cta-band";
 import { PageHero } from "@/components/page-hero";
 import { CategoryCard, SectionHeading } from "@/components/marketing";
 import { categories, site } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Our Products",
   description: `Browse ${site.name} product ranges: medical devices, medicine, nutritional supplements, skincare and derma cosmetics.`,
-};
+  path: "/products/",
+});
 
 export default function ProductsPage() {
   return (

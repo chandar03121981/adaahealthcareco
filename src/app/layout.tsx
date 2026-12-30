@@ -41,7 +41,51 @@ export const metadata: Metadata = {
     url: site.url,
     siteName: site.name,
     type: "website",
+    images: [
+      {
+        url: "https://adaahealthcareco.com/images/hero.jpg",
+        width: 1200,
+        height: 630,
+        alt: site.name,
+      },
+    ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} | ${site.tagline}`,
+    description: site.description,
+    images: ["https://adaahealthcareco.com/images/hero.jpg"],
+  },
+  alternates: {
+    canonical: site.url,
+  },
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.name,
+  url: site.url,
+  logo: "https://adaahealthcareco.com/images/adaa-mark.png",
+  description: site.description,
+  foundingDate: site.established,
+  telephone: site.phone,
+  email: site.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: site.address,
+    addressLocality: "Doha",
+    addressCountry: "QA",
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: site.phone,
+    contactType: "sales",
+    email: site.email,
+    areaServed: "Worldwide",
+    availableLanguage: ["English"],
+  },
+  sameAs: [site.socials.facebook, site.socials.instagram],
 };
 
 export const viewport: Viewport = {
@@ -68,6 +112,10 @@ export default function RootLayout({
           </div>
           <WhatsAppButton />
         </TooltipProvider>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
         {/* WARNING FOR AGENT: DO NOT REMOVE THIS SCRIPT */}
         <Script src="https://cdn.jsdelivr.net/gh/IdeavoAI/ideavo-scripts@latest/scripts/ideavo.min.js" />
       </body>

@@ -1,4 +1,5 @@
 import { assetUrl } from "@/lib/assets";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -13,7 +14,14 @@ import {
 
 import { CtaBand } from "@/components/cta-band";
 import { CategoryCard, SectionHeading } from "@/components/marketing";
+import { pageMetadata } from "@/lib/metadata";
 import { categories, site } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: `${site.name} | Medical Devices, Medicines, Supplements & Skincare`,
+  description: site.description,
+  path: "/",
+});
 
 const usps = [
   {

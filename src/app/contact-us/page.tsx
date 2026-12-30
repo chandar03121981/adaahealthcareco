@@ -3,12 +3,14 @@ import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 
 import { ContactForm } from "@/components/contact-form";
 import { PageHero } from "@/components/page-hero";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact Us",
   description: `Contact ${site.name} — Doha, Qatar. Phone ${site.phone}, email ${site.email}.`,
-};
+  path: "/contact-us/",
+});
 
 const details = [
   { icon: Phone, label: "Phone", value: site.phone, href: `tel:${site.phoneRaw}` },
@@ -17,9 +19,43 @@ const details = [
   { icon: Clock, label: "Working Hours", value: "Sunday – Friday, 9:00 – 18:00 (GMT+3)", href: undefined },
 ];
 
+const localBusinessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: site.name,
+  url: "https://adaahealthcareco.com/contact-us/",
+  telephone: site.phone,
+  email: site.email,
+  image: "https://adaahealthcareco.com/images/hero.jpg",
+  priceRange: "$$",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: site.address,
+    addressLocality: "Doha",
+    addressCountry: "QA",
+  },
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+    ],
+    opens: "09:00",
+    closes: "18:00",
+  },
+};
+
 export default function ContactPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+      />
       <PageHero
         eyebrow="Contact us"
         title="Let’s connect with our team"

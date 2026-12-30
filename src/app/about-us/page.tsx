@@ -6,12 +6,14 @@ import { BadgeCheck, Compass, Eye, Globe2, Lock, Sparkles, Tag } from "lucide-re
 import { CtaBand } from "@/components/cta-band";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/marketing";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About Us",
   description: `Learn about ${site.name} — our mission, vision and commitment to quality healthcare solutions in Qatar and beyond.`,
-};
+  path: "/about-us/",
+});
 
 const usps = [
   { icon: Globe2, title: "Worldwide Shipping", text: "Global convenience with our worldwide shipping, delivering your products safely to any destination." },

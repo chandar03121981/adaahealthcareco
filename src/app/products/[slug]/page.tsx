@@ -8,6 +8,7 @@ import { CtaBand } from "@/components/cta-band";
 import { PageHero } from "@/components/page-hero";
 import { CategoryCard, SectionHeading } from "@/components/marketing";
 import { categories, getCategory } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
 
 export function generateStaticParams() {
   return categories.map((c) => ({ slug: c.slug }));
@@ -21,10 +22,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const category = getCategory(slug);
   if (!category) return { title: "Product Range" };
-  return {
+  return pageMetadata({
     title: category.name,
     description: category.description,
-  };
+    path: `/products/${category.slug}/`,
+  });
 }
 
 export default async function CategoryPage({
